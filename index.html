@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heylist GEO fix kit (concept by Dhruv Paleja)</title>
+<meta name="description" content="A ready-to-paste fix kit so ChatGPT, Claude and Perplexity can read and cite heylist.com: llms.txt, JSON-LD, title and H1 fixes, three GEO article briefs.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<style>
+:root{--black:#0d0d0d;--em:#79ffe4;--em-dark:#00a888;--rose:#ffe6f1;--plum:#77084d;--slate50:#f5f8fc;--slate200:#e6e9f0;--slate700:#747b87;--r:24px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Satoshi,system-ui,sans-serif;color:var(--black);background:#fff;line-height:1.55;font-size:17px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 32px}
+.pill{display:inline-block;background:var(--em);color:var(--black);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;letter-spacing:.02em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:900;margin:18px 0 14px;letter-spacing:-.02em}
+h2{font-size:28px;font-weight:900;margin:56px 0 12px;letter-spacing:-.01em}
+h3{font-size:19px;margin:22px 0 6px}
+.lead{font-size:20px;color:#2f3231;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px}
+.stat{background:var(--slate50);border:1px solid var(--slate200);border-radius:var(--r);padding:20px}
+.stat b{display:block;font-size:34px;font-weight:900}
+.stat span{color:var(--slate700);font-size:15px}
+.stat.bad b{color:var(--plum)}
+.card{border:1px solid var(--slate200);border-radius:var(--r);padding:24px;margin:16px 0;background:#fff}
+pre{background:var(--slate50);border:1px solid var(--slate200);border-radius:14px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.5;position:relative}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+button.copy{position:absolute;top:10px;right:10px;border:0;background:var(--black);color:#fff;border-radius:999px;padding:6px 12px;font:600 12px Satoshi,sans-serif;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--slate200);vertical-align:top}
+th{font-weight:700;color:var(--slate700);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tag{background:var(--rose);color:var(--plum);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.ok{background:#e6fff9;color:#006b57}
+ol li,ul li{margin:6px 0}
+footer{margin:72px 0 40px;padding-top:20px;border-top:1px solid var(--slate200);color:var(--slate700);font-size:14px}
+a{color:var(--black);text-decoration-color:var(--em-dark);text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="pill">GEO fix kit · for heylist.com</span>
+<h1>Your homepage asks visitors to "Ask ChatGPT about Heylist". Here's what ChatGPT finds when it looks.</h1>
+<p class="lead">You added Ask ChatGPT / Claude / Gemini / Perplexity buttons, and the Content Marketing Lead role lists GEO as a core job. The homepage itself is the weak link for AI crawlers. Everything below is checked against the live site on 5 Dec 2026 and is ready to paste into Webflow.</p>
+<div class="grid">
+<div class="stat bad"><b>404</b><span>/llms.txt: no file for AI crawlers to read</span></div>
+<div class="stat bad"><b>0</b><span>JSON-LD blocks on the homepage (no Organization or SoftwareApplication)</span></div>
+<div class="stat bad"><b>8</b><span>&lt;h1&gt; tags on the homepage (should be 1)</span></div>
+<div class="stat bad"><b>7</b><span>characters in the homepage &lt;title&gt;: just "Heylist"</span></div>
+</div>
+</header>
+
+<h2>What's already good</h2>
+<p>The 253 <code>/compare-influencer-platforms/</code> pages (Aspire vs Collabstr, GRIN vs Modash…) each carry a JSON-LD block and a description that names Heylist as a third option. That's a smart programmatic play. The fixes below make the homepage, which those pages all point back to, as readable as they are.</p>
+
+<h2>Fix 1 · Homepage title (2 minutes)</h2>
+<table>
+<tr><th>Now</th><th>Suggested</th></tr>
+<tr><td><code>&lt;title&gt;Heylist&lt;/title&gt;</code></td><td><code>Heylist | Creator &amp; nano-influencer marketing platform</code> <span class="tag ok">54 chars</span></td></tr>
+</table>
+<p>Your OG title already says "Influencer Marketing For Everyone", so Webflow's Page Settings → SEO title is the only field that needs changing.</p>
+
+<h2>Fix 2 · One H1 (10 minutes)</h2>
+<p>The homepage renders eight <code>&lt;h1&gt;</code> elements, mostly from the demo modal and the CMS sections:</p>
+<table>
+<tr><th>Current H1 text</th><th>Change to</th></tr>
+<tr><td>Real people. Real influence.</td><td><span class="tag ok">keep as the only H1</span></td></tr>
+<tr><td>Customize your demo (modal)</td><td>div or h2</td></tr>
+<tr><td>Stop advertising. Start storytelling. (×2)</td><td>h2</td></tr>
+<tr><td>Latest releases / Latest articles / Latest press</td><td>h2</td></tr>
+<tr><td>Get excited. We're building this for you.</td><td>h2</td></tr>
+</table>
+<p>In Webflow this is the tag dropdown on each heading. The classes (<code>xlarge-h1</code>, <code>medium-h3</code>) keep the look the same.</p>
+
+<h2>Fix 3 · llms.txt (paste as a static file or a Webflow redirect to a hosted file)</h2>
+<pre><button class="copy">Copy</button><code id="llms"># Heylist
+
+> Heylist is a creator and influencer marketing platform from Montréal. Brands and agencies use it to discover pre-vetted creators (including nano-influencers under 10,000 followers), automate outreach and onboarding, manage campaigns with up to 1,000 creators at once, track every post including stories, and report results. Founded in 2023 by Vicky Boudreau.
+
+## Product
+- [For brands](https://www.heylist.com/solutions/for-brands): discovery, outreach, campaign management, tracking, reporting
+- [For marketing agencies](https://www.heylist.com/solutions/for-marketing-agencies)
+- [Product releases](https://www.heylist.com/updates): AI campaign briefs, creator search, AI brand-sentiment analysis, live result links
+- [Get a demo](https://www.heylist.com/get-a-demo)
+
+## Free tools
+- [Influencer marketing ROI calculator](https://www.heylist.com/tools/influencer-marketing-roi-calculator)
+- [Influencer brief generator](https://www.heylist.com/tools/influencer-brief-generator)
+- [Compare influencer platforms](https://www.heylist.com/tools/compare-influencer-platforms)
+
+## Learn
+- [Academy](https://www.heylist.com/academy): guides on scaling from 10 to 100 creators, ROI benchmarks, engagement rate
+- [Help center](https://www.heylist.com/help-center)
+
+## Creators
+- [Join as a creator](https://collab.heylist.com/creator/signup)
+
+## Company
+- [About](https://www.heylist.com/about-us) · [Careers](https://www.heylist.com/careers) · [Press](https://www.heylist.com/press)
+- Contact: clients@heylist.com
+- Français: https://www.heylist.com/fr-ca</code></pre>
+
+<h2>Fix 4 · JSON-LD for the homepage head</h2>
+<pre><button class="copy">Copy</button><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.heylist.com/#org",
+      "name": "Heylist",
+      "url": "https://www.heylist.com/",
+      "logo": "https://cdn.prod.website-files.com/655e6165fecddb5908ff496a/67c0c6a2e0670d5f154ca95e_Heylist_Wordmark.svg",
+      "foundingDate": "2023",
+      "founder": { "@type": "Person", "name": "Vicky Boudreau" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Montréal", "addressRegion": "QC", "addressCountry": "CA" },
+      "email": "clients@heylist.com",
+      "sameAs": [
+        "https://www.linkedin.com/company/heylist",
+        "https://www.instagram.com/heylist.social/",
+        "https://www.facebook.com/heylist.social",
+        "https://www.crunchbase.com/organization/heylist"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Heylist",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://www.heylist.com/",
+      "publisher": { "@id": "https://www.heylist.com/#org" },
+      "description": "Creator and influencer marketing platform: creator discovery, automated outreach, campaign management, post tracking and reporting.",
+      "inLanguage": ["en", "fr-CA"]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre>
+
+<h2>Fix 5 · Take test pages out of the sitemap</h2>
+<p><code>/test-chart</code> and <code>/wishlist</code> are live (HTTP 200) and listed in <code>sitemap.xml</code>. In Webflow: Page Settings → turn off "Include in sitemap" (or set them to noindex).</p>
+
+<h2>Three GEO article briefs, tied to the seed round</h2>
+<p>Written answer-first, so an AI engine can lift the opening paragraph as a citation. Each one uses a fact from your own announcement.</p>
+
+<div class="card">
+<h3>1. "How do you run an influencer campaign with 1,000 nano-influencers?"</h3>
+<p><b>Answer-first opener:</b> Split the work into discovery, onboarding, briefing, tracking and payout, and automate each step. Heylist runs campaigns with up to 1,000 creators at once by…</p>
+<ul><li>H2: Why nano-influencers (under 10K followers) feel organic</li><li>H2: The 5 steps, with the Heylist screen for each</li><li>H2: What changes at 10, 100 and 1,000 creators (link the existing Academy 10→100 guide)</li><li>FAQ block with FAQPage schema</li></ul>
+</div>
+<div class="card">
+<h3>2. "Best influencer marketing platforms in Canada (2027)"</h3>
+<p><b>Why:</b> you're one of very few Canadian, bilingual EN/FR platforms, and the compare pages already have the competitor data. A single honest roundup page, linking into those 253 pages, gives AI engines one page to cite for the Canada question.</p>
+<ul><li>Table: platform, HQ, French support, min. creator size, pricing model</li><li>Bilingual angle: Québec campaigns need French briefs (link the brief generator)</li></ul>
+</div>
+<div class="card">
+<h3>3. "How to turn your customers into creators"</h3>
+<p><b>Why:</b> launches the new Community feature with a search-shaped page instead of only a release note.</p>
+<ul><li>H2: Customers and employees already make content: how to find them</li><li>H2: Inviting, briefing and rewarding a brand community</li><li>H2: Measuring it (link the ROI calculator)</li></ul>
+</div>
+
+<h2>Short-form ideas for the UK push</h2>
+<ol>
+<li>15-second "1,000 creators, one dashboard" screen-record reel cut from your product footage, with French and English captions.</li>
+<li>A carousel turning each Academy article into a 6-slide LinkedIn post. You already have the "high-performing carousels" guide to follow.</li>
+<li>Founder clip: Vicky on why nano-influencers beat big ones, cut from the BetaKit interview quote.</li>
+</ol>
+
+<footer>
+Unsolicited concept by Dhruv Paleja, not affiliated with Heylist. Checks run on the public site on 5 Dec 2026. Heylist name and logo belong to Heylist.<br>
+Dhruv: developer (5 years), video editor (2 years) and SEO (2 years). <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a> · <a href="https://x.com/dhruvpaleja_19">@dhruvpaleja_19</a>
+</footer>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.innerText);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)})
+</script>
+</body>
+</html>
